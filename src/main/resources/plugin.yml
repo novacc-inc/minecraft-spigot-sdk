@@ -1,0 +1,11 @@
+name: GamePulse
+version: 1.0
+description: GamePulse SDK
+author: Antonio F.T.
+main: inc.novacc.gamepulse.GamePulsePlugin
+
+commands:
+  gpflush:
+    description: Flush current GamePulse events
+    permission: gamepulse.flush
+    usage: /gpflush

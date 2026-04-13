@@ -1,0 +1,27 @@
+plugins {
+    id 'java'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+
+group = 'inc.novacc.gamepulse'
+version = '1.0'
+
+repositories {
+    mavenCentral()
+    maven {
+        name = "spigot"
+        url = uri("https://hub.spigotmc.org/nexus/content/groups/public/")
+    }
+}
+
+shadowJar {
+    relocate "com.google", "inc.novacc.gamepulse.shadow.google"
+}
+
+dependencies {
+    compileOnly "org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT"
+    implementation 'com.google.code.gson:gson:2.13.2'
+
+    compileOnly "org.projectlombok:lombok:1.18.44"
+    annotationProcessor "org.projectlombok:lombok:1.18.44"
+}
