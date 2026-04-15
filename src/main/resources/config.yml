@@ -1,0 +1,7 @@
+# don't change
+remote: http://localhost:3000
+
+default-project:
+  enabled: false
+  # the provided api-key is an example and should be replace if enabled is true
+  api-key: 8b9a676862b09f15530a92009d4e6342f8a96b27a57cc87bb8665f50c16bb500
