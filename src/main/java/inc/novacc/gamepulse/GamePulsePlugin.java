@@ -1,6 +1,7 @@
 package inc.novacc.gamepulse;
 
 import inc.novacc.gamepulse.events.PlayerListener;
+import inc.novacc.gamepulse.exceptions.GamePulseRegisterException;
 import inc.novacc.gamepulse.persist.Config;
 import org.bukkit.Bukkit;
 import org.bukkit.event.Listener;
@@ -23,11 +24,11 @@ public class GamePulsePlugin extends JavaPlugin {
             return;
         }
 
-        this.initDefaultProject(config);
-
         this.registerEvent(new PlayerListener(this));
 
         this.getLogger().info("Plugin started");
+
+        this.initDefaultProject(config);
     }
 
     private boolean initSdk(Config config) {
@@ -54,9 +55,13 @@ public class GamePulsePlugin extends JavaPlugin {
             return;
         }
 
-        GamePulse gamePulse = GamePulseSDK.getInstance().register(apiKey.trim());
-        gamePulse.listenForDefaultEvents();
-        this.getLogger().info("Default project initialized");
+        try {
+            GamePulse gamePulse = GamePulseSDK.getInstance().register(apiKey.trim());
+            gamePulse.listenForDefaultEvents();
+            this.getLogger().info("Default project initialized");
+        } catch (GamePulseRegisterException ignored) {
+            this.getLogger().warning("Failed to initialize with the default project, check your API key");
+        }
     }
 
     private void registerEvent(Listener listener) {

@@ -13,8 +13,8 @@ public class GamePulse {
     private final String apiKey;
     private final EventQueue eventQueue;
 
-    public void sendEventsSync(List<GamePulseEvent<?>> events) {
-        this.eventQueue.sendEventsSync(apiKey, events);
+    public boolean sendEventsSync(List<GamePulseEvent<?>> events) {
+        return this.eventQueue.sendEventsSync(apiKey, events);
     }
 
     public void listenForDefaultEvents() {
