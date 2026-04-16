@@ -24,7 +24,7 @@ import java.util.concurrent.locks.ReentrantLock;
 @AllArgsConstructor
 class EventQueue implements AutoCloseable {
 
-    private static final int FLUSH_PERIOD_SECONDS = 1 * 20;
+    private static final int FLUSH_PERIOD_SECONDS = 5 * 60;
     private static final int MAX_FLUSH_EVENTS = 10240;
 
     private static final Gson gson = new GsonBuilder()
