@@ -1,6 +1,6 @@
 package inc.novacc.gamepulse.persist;
 
-import inc.novacc.gamepulse.GamePulsePlugin;
+import inc.novacc.gamepulse.GPPlugin;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 
@@ -10,14 +10,14 @@ import java.util.logging.Level;
 
 public class Config extends YamlConfiguration {
 
-    private final GamePulsePlugin plugin;
+    private final GPPlugin plugin;
     private final File configFile;
 
-    public Config(GamePulsePlugin plugin, String configName) {
+    public Config(GPPlugin plugin, String configName) {
         this(plugin, new File(plugin.getDataFolder(), configName));
     }
 
-    public Config(GamePulsePlugin plugin, File file) {
+    public Config(GPPlugin plugin, File file) {
         this.plugin = plugin;
         this.configFile = file;
     }
@@ -38,5 +38,4 @@ public class Config extends YamlConfiguration {
     public void reload() {
         init();
     }
-
 }

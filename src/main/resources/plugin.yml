@@ -2,7 +2,7 @@ name: GamePulse
 version: 1.0
 description: GamePulse SDK
 author: Antonio F.T.
-main: inc.novacc.gamepulse.GamePulsePlugin
+main: inc.novacc.gamepulse.GPPlugin
 
 commands:
   gpflush:

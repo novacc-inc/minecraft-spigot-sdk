@@ -1,13 +1,15 @@
 package inc.novacc.gamepulse;
 
-import inc.novacc.gamepulse.events.PlayerListener;
+import inc.novacc.gamepulse.commands.FlushCommand;
 import inc.novacc.gamepulse.exceptions.GamePulseRegisterException;
+import inc.novacc.gamepulse.listeners.PlayerListener;
+import inc.novacc.gamepulse.models.GamePulseEvent;
 import inc.novacc.gamepulse.persist.Config;
 import org.bukkit.Bukkit;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
 
-public class GamePulsePlugin extends JavaPlugin {
+public class GPPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
@@ -25,6 +27,7 @@ public class GamePulsePlugin extends JavaPlugin {
         }
 
         this.registerEvent(new PlayerListener(this));
+        this.getCommand("gpflush").setExecutor(new FlushCommand());
 
         this.getLogger().info("Plugin started");
 
@@ -64,12 +67,20 @@ public class GamePulsePlugin extends JavaPlugin {
         }
     }
 
+    public void scheduleDefault(GamePulseEvent<?>... events) {
+        GamePulseSDK.getInstance().scheduleDefaultEvents(events);
+    }
+
     private void registerEvent(Listener listener) {
         Bukkit.getPluginManager().registerEvents(listener, this);
     }
 
     @Override
     public void onDisable() {
+        GamePulseSDK sdk = GamePulseSDK.getInstance();
+
+        sdk.flushAllSync();
+        sdk.close();
         super.onDisable();
     }
 }
